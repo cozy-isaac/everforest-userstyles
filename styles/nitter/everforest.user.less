@@ -1,0 +1,97 @@
+/* ==UserStyle==
+@name Nitter Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/nitter
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/nitter
+@version 2026.12.25
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/nitter/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for Nitter
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document domain("nitter.tiekoetter.is"),
+  domain("nitter.tiekoetter.com"),
+  domain("nitter.catsarch.com"),
+  domain("nitter.click"),
+  domain("nitter.netbub.com"),
+  domain("nitter.r4fo.com"),
+  domain("nitter.mizuki.st"),
+  domain("nitter.ip6arpa.uk"),
+  domain("nitter.kareem.one"),
+  domain("nitter.mie.foundation"),
+  domain("nitter.miningtcup.me"),
+  domain("nitter.femboy.delivery"),
+  domain("nitter.xitter.cc"),
+  domain("shitter.privacy2026.st"),
+  domain("shi.meowing.de"),
+  domain("twit.0r.cx"),
+  domain("xcopy.uk"),
+  domain("xnologin.com") {
+  :root {
+    @media (prefers-color-scheme: light) {
+      #everforest(@whenLight);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@whenDark);
+    }
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+    #lib.defaults();
+
+    body {
+      --bg_color: @bg_dim;
+      --fg_color: @fg;
+      --fg_faded: @grey2;
+      --fg_dark: @green;
+      --fg_nav: @green;
+      --bg_panel: @bg0;
+      --bg_elements: @bg0;
+      --bg_overlays: @bg0;
+      --bg_hover: @bg1;
+      --grey: @grey2;
+      --dark_grey: @bg2;
+      --darker_grey: @bg1;
+      --darkest_grey: @bg_dim;
+      --border_grey: @bg2;
+      --accent: @green;
+      --accent_light: lighten(@green, 10%);
+      --accent_dark: darken(@green, 10%);
+      --accent_border: darken(@green, 10%);
+      --play_button: @green;
+      --play_button_hover: lighten(@green, 20%);
+      --more_replies_dots: darken(@green, 10%);
+      --error_red: @bg_red;
+      --verified_blue: @blue;
+      --verified_business: @yellow;
+      --verified_government: @grey1;
+      --icon_text: @bg_dim;
+      --tab: @fg;
+      --tab_selected: @green;
+      --profile_stat: @fg;
+    }
+
+    /* Soft enough to read the text on it, wherever the bar ends */
+    .leader .poll-choice-bar {
+      background: mix(@green, @bg0, 30%);
+    }
+
+    .space-player {
+      background: @bg_purple;
+    }
+    .space-live,
+    .broadcast-live {
+      color: @bg0;
+      background: @red;
+    }
+  }
+}

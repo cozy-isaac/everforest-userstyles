@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "https://codeberg.org/shitter/shitter/raw/branch/master/src/sass/index.scss"
+  ],
+  "variables": [
+    "--accent",
+    "--accent_border",
+    "--accent_dark",
+    "--accent_light",
+    "--bg_color",
+    "--bg_elements",
+    "--bg_hover",
+    "--bg_overlays",
+    "--bg_panel",
+    "--border_grey",
+    "--dark_grey",
+    "--darker_grey",
+    "--darkest_grey",
+    "--error_red",
+    "--fg_color",
+    "--fg_dark",
+    "--fg_faded",
+    "--fg_nav",
+    "--grey",
+    "--icon_text",
+    "--more_replies_dots",
+    "--play_button",
+    "--play_button_hover",
+    "--profile_stat",
+    "--tab",
+    "--tab_selected",
+    "--verified_blue",
+    "--verified_business",
+    "--verified_government"
+  ]
+}
