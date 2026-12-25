@@ -1,0 +1,140 @@
+/* ==UserStyle==
+@name Redlib Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/redlib
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/redlib
+@version 2026.12.26
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/redlib/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for Redlib
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document domain("redlib.r4fo.com"),
+  domain("redlib.cow.rip"),
+  domain("redlib.nadeko.net"),
+  domain("redlib.privadency.com"),
+  domain("redlib.tiekoetter.com"),
+  domain("redlib.hbubli.cc"),
+  domain("redlib.utilibre.org"),
+  domain("redlib.catsarch.com"),
+  domain("safereddit.com") {
+  /* The "system" theme, and any theme that isn't listed below */
+  :root {
+    @media (prefers-color-scheme: light) {
+      #everforest(@whenLight);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@whenDark);
+    }
+  }
+
+  /* Themes picked in Redlib's settings */
+  :root:has(> .light, > .gruvboxlight, > .libredditLight, > .catppuccinLatte) {
+    #everforest(@whenLight);
+  }
+  :root:has(
+    > .dark,
+    > .black,
+    > .catppuccinFrappe,
+    > .catppuccinMacchiato,
+    > .catppuccinMocha,
+    > .doomone,
+    > .dracula,
+    > .gold,
+    > .gruvboxdark,
+    > .icebergDark,
+    > .laserwave,
+    > .libredditBlack,
+    > .libredditDark,
+    > .midnightPurple,
+    > .nord,
+    > .rosebox,
+    > .tokyoNight,
+    > .violet
+  ) {
+    #everforest(@whenDark);
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+    #lib.defaults();
+
+    &,
+    body {
+      --accent: @green;
+      --green: @aqua;
+      --text: @fg;
+      --foreground: @bg1;
+      --background: @bg_dim;
+      --outside: @bg0;
+      --post: @bg0;
+      --panel-border: none;
+      --highlighted: @bg2;
+      --visited: @grey1;
+      --shadow: none;
+      --nsfw: @orange;
+      --spoiler: @grey2;
+      --admin: @purple;
+
+      /* "You are about to leave Redlib" */
+      --popup: @red;
+      --popup-red: @red;
+      --popup-black: @bg_dim;
+      --popup-text: @fg;
+      --popup-background-1: @bg0;
+      --popup-background-2: @bg1;
+      --popup-goback-text: @bg0;
+    }
+
+    ::selection {
+      color: @fg;
+    }
+
+    /*
+     * Redlib writes Reddit's flair colors into the page. They're often missing or transparent, which can leave
+     * white text on a light background, so every flair gets the same colors instead.
+     */
+    .post_flair {
+      color: @bg0 !important;
+      background: @green !important;
+    }
+
+    /* Some forks highlight code. Colors follow Everforest for Vim. */
+    .hl-comment {
+      color: @grey1;
+    }
+    .hl-keyword,
+    .hl-storage {
+      color: @red;
+    }
+    .hl-keyword.hl-operator {
+      color: @orange;
+    }
+    .hl-string,
+    .hl-entity.hl-name.hl-function,
+    .hl-support.hl-function {
+      color: @green;
+    }
+    .hl-constant {
+      color: @purple;
+    }
+    .hl-entity.hl-name.hl-type,
+    .hl-entity.hl-name.hl-class,
+    .hl-support.hl-type {
+      color: @yellow;
+    }
+
+    .update_footer,
+    .stale_banner {
+      color: @bg0;
+    }
+  }
+}

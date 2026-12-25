@@ -16,6 +16,7 @@ The cozy green [Everforest](https://github.com/sainnhe/everforest) color scheme,
 | Site                                           |                                                                                                                 |                                        |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | [Nitter](https://codeberg.org/shitter/shitter) | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/nitter/everforest.user.less)  | [Preview](styles/nitter/preview.webp)  |
+| [Redlib](https://github.com/redlib-org/redlib) | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/redlib/everforest.user.less)  | [Preview](styles/redlib/preview.webp)  |
 | [SearXNG](https://github.com/searxng/searxng)  | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less) | [Preview](styles/searxng/preview.webp) |
 
 More sites are on the way. Each one is added once it's been updated and tested.
@@ -30,7 +31,7 @@ Click the gear next to a style in Stylus, then choose one theme for light mode a
 
 ## Use it on another server
 
-Nitter and SearXNG run on many domains, and only some are included. To add yours, open the style's settings in Stylus and add it under **Custom included sites**, for example `*://searxng.example.com/*`.
+Nitter, Redlib and SearXNG run on many domains, and only some are included. To add yours, open the style's settings in Stylus and add it under **Custom included sites**, for example `*://searxng.example.com/*`.
 
 ## Something look wrong?
 

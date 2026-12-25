@@ -1,0 +1,35 @@
+{
+  "sources": [
+    "https://raw.githubusercontent.com/redlib-org/redlib/main/static/style.css"
+  ],
+  "variables": [
+    "--accent",
+    "--admin",
+    "--background",
+    "--footer-height",
+    "--foreground",
+    "--green",
+    "--highlighted",
+    "--nsfw",
+    "--outside",
+    "--panel-border",
+    "--popup",
+    "--popup-background",
+    "--popup-background-1",
+    "--popup-background-2",
+    "--popup-black",
+    "--popup-border",
+    "--popup-goback-background",
+    "--popup-goback-text",
+    "--popup-red",
+    "--popup-reddit-url",
+    "--popup-text",
+    "--popup-toreddit-background",
+    "--popup-toreddit-text",
+    "--post",
+    "--shadow",
+    "--spoiler",
+    "--text",
+    "--visited"
+  ]
+}
