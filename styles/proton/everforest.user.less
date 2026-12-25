@@ -1,0 +1,746 @@
+/* ==UserStyle==
+@name Proton Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/proton
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/proton
+@version 2026.12.26
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/proton/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for Proton Mail, Calendar, Drive, Docs, Sheets, Translate, Pass, Wallet, Lumo and account pages
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+@var checkbox removeBorderRadius "Remove rounded corners" 0
+@var checkbox hidePromotionButton "Hide upgrade button" 0
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document domain("account.proton.me"),
+  domain("mail.proton.me"),
+  domain("calendar.proton.me"),
+  domain("drive.proton.me"),
+  domain("docs.proton.me"),
+  domain("docs-editor.proton.me"),
+  domain("pass.proton.me"),
+  domain("wallet.proton.me"),
+  domain("lumo.proton.me"),
+  domain("translate.proton.me"),
+  domain("verify.proton.me"),
+  domain("account.protonvpn.com") {
+  /*
+   * Emails and the message editor are separate frames that Proton always shows on white, so they're skipped.
+   * The ids here also make these rules stronger than every Proton theme.
+   */
+  :root:not(:has(#proton-editor-container, #proton-root:not(.proton-plain-text))) {
+    @media (prefers-color-scheme: light) {
+      #everforest(@whenLight);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@whenDark);
+    }
+
+    /* Follows the theme picked in Proton's settings. Pass, Wallet and Lumo each mark it in their own way. */
+    &[data-theme-mode="light"],
+    &[style*="color-scheme: light"],
+    &:has(> body.pass-light),
+    &:has(> body.wallet-light) {
+      #everforest(@whenLight);
+    }
+    &[data-theme-mode="dark"]:not([style*="color-scheme: light"]),
+    &[style*="color-scheme: dark"],
+    &:has(> body.pass-dark),
+    &:has(> body.wallet-dark) {
+      #everforest(@whenDark);
+    }
+
+    /* With a light Proton theme, emails have no background of their own, so dark themes need to add one */
+    &[data-theme-mode="light"]
+      .message-content:has(iframe)
+      when
+      (@everforest[@@whenLight][@mode] = dark) {
+      background: white;
+    }
+  }
+
+  /* Link color for emails, dark enough to read on white */
+  :root:has(#proton-root:not(.proton-plain-text)) {
+    @link: darken(@everforest[@light_medium][@green], 9%);
+    --interaction-norm: @link;
+    --interaction-norm-hover: darken(@link, 6%);
+    --interaction-norm-active: darken(@link, 10%);
+  }
+
+  /* Turns the purple, blue and pink in Proton's logos green. Keeps each color's lightness, so the shading stays. */
+  svg.logo {
+    @green: @everforest[@@whenDark][@green];
+    @colors: #00f0c3, #035f99, #06b8ff, #0e669d, #1b854c, #1c0554, #225585, #26da79, #2f93f7,
+      #34b8ee, #372480, #372580, #3e01a6, #4129a3, #45e1cc, #46e2da, #47e2da, #4a2dc5, #4f28ff,
+      #4f2cfd, #6044e7, #6351e1, #6652f5, #6c4df0, #6d4aff, #6d4bfd, #6e45e2, #704cff, #7341ff,
+      #74ccff, #82f8e1, #85d4f5, #8b57f2, #8effee, #8f69ff, #957afd, #9b63ff, #a166e5, #a995ff,
+      #aa8eff, #b370ff, #b39ffb, #b487ff, #b578d9, #b8d7ff, #be3232, #bfabff, #bfe8ff, #c486cb,
+      #c9c7ff, #cc7dff, #d397be, #d6f1fc, #d783ff, #db99ff, #dfa5af, #e3d9ff, #e6ad32, #ebb6a2,
+      #f2fb00, #f6c592, #fa528e, #ff50c3, #ff8065, #ffa51f, #ffac2e, #ffbb93, #ffc6c6, #ffc8ff,
+      #ffd580, #ffe8db;
+    each(@colors, {
+      @new: hsl(hue(@green) + (hue(@value) - 253) * 0.35, min(saturation(@value), 45%), lightness(@value) * 0.9);
+      [fill="@{value}" i] {
+        fill: @new;
+      }
+      [stop-color="@{value}" i] {
+        stop-color: @new;
+      }
+    });
+  }
+
+  /* The shades Proton makes from each color: minor for tinted backgrounds, major for hover and active */
+  #shades(@name, @color, @tint, @text, @tint-strong: mix(@color, @tint, 12%)) {
+    --@{name}: @color;
+    --@{name}-minor-2: @tint;
+    --@{name}-minor-1: @tint-strong;
+    --@{name}-major-1: mix(@fg, @color, 15%);
+    --@{name}-major-2: mix(@fg, @color, 30%);
+    --@{name}-major-3: mix(@fg, @color, 45%);
+    --@{name}-hover: mix(@fg, @color, 15%);
+    --@{name}-active: mix(@fg, @color, 30%);
+    --@{name}-contrast: @text;
+  }
+
+  /* Pass and Wallet give each kind of item its own color */
+  #item(@name, @color, @tint) {
+    .ui-@{name} {
+      #shades(interaction-norm, @color, @tint, @bg0);
+      --interaction-norm-minor-3: @tint;
+      --interaction-weak-minor-2: @tint;
+      --interaction-weak-minor-1: mix(@color, @tint, 6%);
+      --interaction-weak: mix(@color, @tint, 12%);
+      --interaction-weak-major-1: mix(@color, @tint, 20%);
+      --interaction-weak-major-2: mix(@color, @tint, 28%);
+      --interaction-weak-major-3: mix(@color, @tint, 36%);
+      --interaction-weak-hover: mix(@color, @tint, 20%);
+      --interaction-weak-active: mix(@color, @tint, 28%);
+      --interaction-weak-contrast: @fg;
+      --focus-outline: @color;
+      --focus-ring: fade(@color, 30%);
+      --background-blur: @tint;
+    }
+  }
+
+  #hsl(@name, @color) {
+    @h: hue(@color);
+    @s: saturation(@color);
+    @l: lightness(@color);
+    --rnc-@{name}: ~"@{h} @{s} @{l}";
+  }
+
+  #vault(@name, @color) {
+    @r: red(@color);
+    @g: green(@color);
+    @b: blue(@color);
+    --vault-@{name}: ~"@{r} @{g} @{b}";
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+    #lib.defaults();
+    color-scheme: @mode !important;
+
+    /* Everforest's grays are faint on light backgrounds, and Proton uses them for a lot of small text */
+    @weak: if((@mode = dark), @grey2, mix(@fg, @grey2, 60%));
+    @hint: if((@mode = dark), @grey1, @grey2);
+
+    &,
+    .ui-standard,
+    .ui-prominent,
+    .lumo-ui,
+    .ai-paper-trail,
+    .homepage-root,
+    .docs-editor-root,
+    .sheets-editor-root {
+      /* Green text on Everforest's green background looks washed out, so green gets neutral backgrounds */
+      #shades(primary, @green, @bg2, @bg0, @bg3);
+      #shades(interaction-norm, @green, @bg2, @bg0, @bg3);
+      #shades(signal-danger, @red, @bg_red, @bg0);
+      #shades(signal-warning, @orange, @bg_yellow, @bg0);
+      #shades(signal-success, @aqua, @bg2, @bg0, @bg3);
+      #shades(signal-info, @blue, @bg_blue, @bg0);
+      --interaction-weak-minor-2: @bg1;
+      --interaction-weak-minor-1: @bg2;
+      --interaction-weak: @bg3;
+      --interaction-weak-major-1: @bg4;
+      --interaction-weak-major-2: @bg5;
+      --interaction-weak-major-3: mix(@grey0, @bg5, 30%);
+      --interaction-weak-hover: @bg4;
+      --interaction-weak-active: @bg5;
+      --interaction-weak-contrast: @fg;
+      --interaction-default: transparent;
+      --interaction-default-hover: fade(@fg, 8%);
+      --interaction-default-active: fade(@fg, 14%);
+
+      --text-norm: @fg;
+      --text-weak: @weak;
+      --text-hint: @hint;
+      --text-disabled: @grey0;
+      --text-invert: @bg0;
+
+      --background-norm: @bg0;
+      --background-weak: @bg1;
+      --background-strong: @bg2;
+      --background-invert: @fg;
+      --border-norm: @bg4;
+      --border-weak: @bg2;
+      --field-norm: @bg5;
+      --field-hover: @grey0;
+      --field-disabled: @bg3;
+      --focus-outline: @green;
+      --focus-ring: fade(@green, 30%);
+      --backdrop-norm: if((@mode = dark), fade(@bg_dim, 70%), fade(@fg, 40%));
+      --shadow-norm-opacity: if((@mode = dark), 0.3, 0.08);
+      --shadow-raised-opacity: if((@mode = dark), 0.35, 0.1);
+      --shadow-lifted-opacity: if((@mode = dark), 0.5, 0.16);
+      --shadow-default-color: 0 0 0;
+
+      --optional-background-elevated: @bg1;
+      --optional-background-lowered: @bg_dim;
+      --optional-header-background-color: @bg0;
+      --optional-sidebar-background-color: @bg1;
+      --optional-toolbar-background-color: @bg0;
+      --optional-scrollbar-thumb-color: @bg5;
+      --optional-selection-background-color: fade(@green, 30%);
+      --optional-selection-text-color: @fg;
+      --optional-link-norm: @green;
+      --optional-link-hover: mix(@fg, @green, 15%);
+      --optional-link-active: mix(@fg, @green, 30%);
+      --optional-field-background-color: @bg_dim;
+      --optional-field-hover-background-color: @bg_dim;
+      --optional-field-focus-background-color: @bg_dim;
+      --optional-field-disabled-background-color: @bg1;
+      --optional-field-placeholder-color: @grey1;
+      --optional-navigation-current-item-background-color: @bg_green;
+      --optional-navigation-current-item-marker-color: @green;
+      --optional-navigation-item-count-background-color: @orange;
+      --optional-navigation-item-count-text-color: @bg_dim;
+      --optional-email-list-background-color: @bg_dim;
+      --optional-email-item-unread-background-color: @bg2;
+      --optional-email-item-unread-text-color: @fg;
+      --optional-email-item-unread-icon-background-color: @bg4;
+      --optional-email-item-read-background-color: @bg0;
+      --optional-email-item-read-text-color: @weak;
+      --optional-email-item-read-icon-background-color: @bg2;
+      --optional-email-item-selected-background-color: @green;
+      --optional-email-item-selected-text-color: @bg0;
+      --optional-email-item-selected-icon-background-color: mix(@fg, @green, 30%);
+      --optional-mini-calendar-today-color: @green;
+      --optional-favorite-icon-color: @yellow;
+      --optional-mark-background-color: if((@mode = dark), @yellow, mix(@yellow, @bg_yellow, 35%));
+      --optional-mark-text-color: if((@mode = dark), @bg_dim, @fg);
+      --optional-highlight-background-norm: @bg2;
+      --optional-logo-text-proton-color: @fg;
+      --optional-logo-text-product-color: @fg;
+      --optional-shadow-primary-color: 0 0 0;
+      --optional-upgrade-color-1: @green;
+      --optional-upgrade-color-2: @aqua;
+      --optional-promotion-text-color: @fg;
+      --optional-promotion-text-weak: @weak;
+      --optional-promotion-interaction-hover: fade(@fg, 8%);
+      --optional-promotion-background-start: @bg3;
+      --optional-promotion-background-end: @bg1;
+      --optional-promotion-secondary-color: @purple;
+      --optional-bg-promotion-bw-button: @fg;
+      --optional-text-promotion-bw-button: @bg0;
+
+      /* Proton's redesign of Mail, Calendar and Drive (it marks the page with data-ngc) */
+      --optional-canvas-background: @bg_dim;
+      --optional-canvas-border: 1px solid @bg2;
+      --optional-interaction-ngc-control-strong: @bg4;
+      --optional-interaction-ngc-control-stronger: @bg5;
+      --optional-drawerappsection-background-color: @bg1;
+      --optional-toggle-container-unchecked-loader-color: @fg;
+
+      #pass();
+      #wallet();
+      #lumo();
+      #translate();
+      #docs();
+    }
+
+    /* Overrides text color inside collapsed sidebar groups in the redesign */
+    .navigation-link-header-group-control {
+      --text-weak: @weak;
+    }
+
+    #item(violet, @purple, @bg_purple);
+    #item(purple, @purple, @bg_purple);
+    #item(pink, @purple, @bg_purple);
+    #item(red, @red, @bg_red);
+    #item(orange, @orange, @bg_yellow);
+    #item(lime, @yellow, @bg_yellow);
+    #item(green, @green, @bg2);
+    #item(teal, @aqua, @bg2);
+    #item(blue, @blue, @bg_blue);
+    #item(gray, @grey2, @bg2);
+
+    /* Marks unread messages with a green edge */
+    .item-container.unread {
+      background-image: linear-gradient(@green, @green);
+      background-size: 3px 100%;
+      background-repeat: no-repeat;
+
+      &:dir(rtl) {
+        background-position: right;
+      }
+    }
+
+    /* The composer's address and subject rows are part of the window, so they shouldn't look like input boxes */
+    .composer-light-field-container {
+      --field-background-color: @bg0;
+      --field-hover-background-color: @bg0;
+      --field-focus-background-color: @bg0;
+      --field-disabled-background-color: @bg0;
+    }
+
+    /* The line in split buttons, such as Send. Proton uses the hover color, which is too close to Everforest's green. */
+    .button-group-solid-norm {
+      --border-norm: mix(@bg0, @green, 40%);
+    }
+    .button-group-solid-weak {
+      --border-norm: @grey0;
+    }
+
+    /* The page in Docs. Proton keeps it white unless Docs is set to dark. */
+    .DocumentEditor,
+    .Lexical__pageBreak::after {
+      background: @bg0;
+    }
+    .DocumentEditor {
+      color: @fg;
+    }
+    .docs-editor-root {
+      ::selection {
+        background: fade(@green, 30%) !important;
+      }
+      .Lexical__tableSelection ::selection {
+        background-color: transparent !important;
+      }
+      .Lexical__tableSelected {
+        outline-color: @blue;
+      }
+      .Lexical__tableCellSelected {
+        background-color: @bg_blue !important;
+      }
+      .Lexical__tokenComment {
+        color: @grey1;
+      }
+      .Lexical__tokenPunctuation {
+        color: @grey2;
+      }
+      .Lexical__tokenProperty {
+        color: @blue;
+      }
+      .Lexical__tokenSelector {
+        color: @aqua;
+      }
+      .Lexical__tokenOperator {
+        color: @orange;
+      }
+      .Lexical__tokenAttr {
+        color: @red;
+      }
+      .Lexical__tokenVariable {
+        color: @purple;
+      }
+      .Lexical__tokenFunction {
+        color: @green;
+      }
+    }
+    [data-docs-highlight="black"] when (@mode = dark) {
+      background-color: fade(@fg, 15%) !important;
+    }
+    [data-docs-highlight="black-background"] when (@mode = dark) {
+      background-color: @fg !important;
+      color: @bg0 !important;
+    }
+
+    /* Colors that Docs writes into its class names */
+    [class*="bg-[#f8fafc]" i],
+    [class*="bg-[#F9FBFC]" i] {
+      background-color: @bg0;
+    }
+    [class*="before:bg-[#fff]"]::before {
+      background-color: @bg0;
+    }
+    [class*="bg-[--docs-blue-color]"][class*="text-[#fff]"] {
+      color: @bg0;
+    }
+    [class*="hover:!border-[#bcb9b6]"]:is(:hover, :focus-within) {
+      border-color: @grey0 !important;
+    }
+    [class*="border-[#6D4AFF]"]:focus-visible {
+      border-color: @green;
+      --tw-ring-color: fade(@green, 30%);
+    }
+    [class*="bg-[#0284C7]"] {
+      background-color: @blue;
+
+      > span {
+        color: @bg0;
+      }
+    }
+    [class~="text-[#0284C7]"] {
+      color: @blue;
+    }
+    [class~="bg-[#0C0C14]"] {
+      background-color: @bg3;
+      color: @fg;
+    }
+    [class~="bg-[#c0e3f2]"] {
+      background-color: @bg_blue;
+      color: @fg;
+
+      button,
+      a {
+        color: @fg !important;
+      }
+      [class~="!bg-[#a9d8eb]"] {
+        background-color: @bg4 !important;
+      }
+      :is(button, a):hover {
+        background-color: @bg5 !important;
+      }
+    }
+
+    /* Translate and Lumo tint these green behind green text and icons */
+    .translate-onboarding__icon,
+    .translate-file-drop__tile,
+    .translate-picker__row[data-selected],
+    .translate-notice--upsell,
+    .lumo-plan-tier-tabs__savings,
+    .lumo-plan-tier-card__savings {
+      background: @bg3;
+    }
+
+    /* Sign-in pages */
+    .sign-layout-bg,
+    .token-redemption-container,
+    .signup-v2-bg,
+    .signup-v2-account-gradient,
+    .drive-signup-bg-gradient,
+    .mail-signup-bg-gradient,
+    .generic-signup-bg-gradient,
+    .referral-signup-bg-gradient {
+      background: radial-gradient(@bg1 15%, @bg0 35%, @bg_dim);
+      --scrollbar-thumb-color: @bg5;
+
+      &::after {
+        opacity: 0;
+      }
+    }
+    .card-plan {
+      --card-box-shadow-color1: fade(@green, 25%);
+      --card-box-shadow-color2: fade(@aqua, 25%);
+      --card-box-shadow-color3: fade(@yellow, 25%);
+      --card-box-shadow-color4: fade(@green, 25%);
+    }
+    .right-summary--gradient {
+      background: @bg1;
+    }
+    .save-label,
+    .save-label2 {
+      background-color: @bg2;
+    }
+    .explore-app {
+      --shadow-color-1: fade(@bg_dim, 30%);
+      --shadow-color-2: fade(@bg_dim, 40%);
+      --shadow-color-3: fade(@bg_dim, 50%);
+    }
+
+    .pass-public-layout,
+    .pass-onboarding {
+      background: radial-gradient(65% 65% at 100% 100%, @bg_purple 0%, transparent 100%), @bg_dim;
+    }
+
+    .pass-spotlight-gradient {
+      background: @bg_purple;
+      color: @fg;
+    }
+
+    /* Lumo's animated purple backdrop is drawn as an image, so it can't be recolored */
+    .animated-bg-canvas {
+      display: none;
+    }
+
+    /* The "Official" tag on Proton's own emails */
+    .label-proton-badge {
+      background: @purple;
+      color: @bg_dim;
+    }
+
+    .button-promotion {
+      --upgrade-color-stop-1: @green;
+      --upgrade-color-stop-2: @aqua;
+      display: if((@hidePromotionButton = 1), none, ~"revert-layer");
+    }
+
+    & when (@removeBorderRadius = 1) {
+      --optional-border-radius: 0;
+      --border-radius: 0;
+      --lumo-radius-4: 0;
+      --lumo-radius-8: 0;
+      --lumo-radius-12: 0;
+      --lumo-radius-16: 0;
+      --lumo-radius-28: 0;
+    }
+
+    #pass() {
+      --search-field-focus-background: @bg_dim;
+      --pass-scroll-shadow-color: rgb(0 0 0 / if((@mode = dark), 0.35, 0.1));
+      --pass-lobby-background-color:
+        radial-gradient(61.86% 61.86% at 50% 0%, @bg2 0%, transparent 100%), @bg_dim;
+      #vault(custom, @green);
+      #vault(heliotrope, @purple);
+      #vault(mauvelous, @red);
+      #vault(marigold-yellow, @yellow);
+      #vault(de-york, @green);
+      #vault(jordy-blue, @blue);
+      #vault(lavender-magenta, @purple);
+      #vault(chestnut-rose, @red);
+      #vault(porsche, @orange);
+      #vault(mercury, @fg);
+      #vault(water-leaf, @aqua);
+      #vault(unspecified, @grey1);
+    }
+
+    #wallet() {
+      --background-blur: @bg_green;
+      --bg-overlay: fade(@bg_dim, 85%);
+      --border-strong: @bg5;
+      --button-lighter-default-background-color: @bg1;
+      --button-lighter-hover-background-color: @bg3;
+      --button-lighter-active-background-color: @bg4;
+      --button-darker-default-background-color: @fg;
+      --button-darker-hover-background-color: @green;
+      --button-darker-active-background-color: @green;
+      --field-background-color: @bg_dim;
+      --field-hover-background-color: @bg_dim;
+      --field-focus-background-color: @bg_dim;
+      --primary-minor-3: @bg2;
+      --interaction-norm-minor-3: @bg2;
+      --interaction-weak-minor-3: @bg0;
+      --item-background: @bg1;
+    }
+
+    #translate() {
+      --translate-frame: @bg_dim;
+      --translate-surface: @bg0;
+      --translate-surface-raised: @bg1;
+      --translate-line: @bg2;
+      --translate-text: @fg;
+      --translate-text-secondary: @weak;
+      --translate-text-muted: @hint;
+      --translate-accent: @green;
+      --translate-accent-fill: @green;
+      --translate-accent-fill-hover: mix(@fg, @green, 15%);
+      --translate-danger-text: @red;
+    }
+
+    /* The Docs homepage and the document and sheet editors each keep their own copy of Proton's colors */
+    #docs() {
+      --logo-text-proton-color: @fg;
+      --logo-text-product-color: @fg;
+      --docs-blue-color: @blue;
+      --docs-primary-accent: @blue;
+      --sheets-green: @aqua;
+      --signal-info-minor-custom: @bg_dim;
+      --homepage-background: @bg0;
+      --homepage-drawer-backdrop: if((@mode = dark), fade(@bg_dim, 70%), fade(@fg, 40%));
+      --tooltip-background: @bg3;
+      --tooltip-kbd-background: @bg5;
+
+      /* The spreadsheet's menus and dialogs */
+      #hsl(background, @bg0);
+      #hsl(foreground, @fg);
+      #hsl(muted, @bg2);
+      #hsl(muted-foreground, @weak);
+      #hsl(popover, @bg0);
+      #hsl(popover-foreground, @fg);
+      #hsl(card, @bg0);
+      #hsl(card-foreground, @fg);
+      #hsl(border, @bg3);
+      #hsl(input, @bg4);
+      #hsl(primary, @green);
+      #hsl(primary-foreground, @bg0);
+      #hsl(secondary, @bg2);
+      #hsl(secondary-foreground, @fg);
+      #hsl(accent, @bg2);
+      #hsl(accent-foreground, @fg);
+      #hsl(destructive, @red);
+      #hsl(destructive-foreground, @bg0);
+      #hsl(warning, @orange);
+      #hsl(warning-foreground, @bg0);
+      #hsl(success, @aqua);
+      #hsl(success-foreground, @bg0);
+      #hsl(ring, @green);
+      #hsl(scrollbar-border, @bg2);
+      #hsl(scrollbar-background, @bg_dim);
+      #hsl(scrollbar-thumb, @bg5);
+    }
+
+    /* Elsewhere these come from the optional names above */
+    .homepage-root,
+    .docs-editor-root,
+    .sheets-editor-root {
+      --link-norm: @green;
+      --optional-background-lowered: @bg_dim;
+      --field-disabled-background-color: @bg1;
+      --field-disabled-text-color: @grey0;
+      --field-text-color: @fg;
+      --field-hover-text-color: @fg;
+      --field-focus-text-color: @fg;
+      --modal-background-color: @bg0;
+      --modal-text-color: @fg;
+      --scrollbar-thumb-color: @bg5;
+    }
+
+    #lumo() {
+      /* Current design */
+      --lumo-glyph: @fg;
+      --lumo-glyph-mid: @weak;
+      --lumo-glyph-low: @hint;
+      --lumo-glyph-disabled: @grey0;
+      --lumo-glyph-inverse: @bg0;
+      --lumo-glyph-contrast: @bg0;
+      --lumo-glyph-brand: @green;
+      --lumo-glyph-brand-mid: @green;
+      --lumo-glyph-brand-strong: @green;
+      --lumo-glyph-brand-text: @green;
+      --lumo-border: @bg2;
+      --lumo-border-mid: @bg4;
+      --lumo-control-fill-translucent: fade(@fg, 5%);
+      --lumo-control-fill-low: @bg1;
+      --lumo-control-fill: @bg2;
+      --lumo-control-fill-mid: @bg3;
+      --lumo-control-fill-strongest: @bg5;
+      --lumo-control-fill-contrast: @bg0;
+      --lumo-control-tab-track: @bg3;
+      --lumo-control-tab-hover: @bg4;
+      --lumo-control-border: @bg3;
+      --lumo-control-border-translucent: fade(@fg, 10%);
+      --lumo-control-border-mid: @bg4;
+      --lumo-control-border-strong: @grey0;
+      --lumo-control-border-focus: @green;
+      --lumo-control-brand-fill: @green;
+      --lumo-control-brand-fill-mid: mix(@fg, @green, 15%);
+      --lumo-control-brand-fill-strong: mix(@fg, @green, 30%);
+      --lumo-control-brand-text: @bg0;
+      --lumo-page: @bg_dim;
+      --lumo-panel: @bg0;
+      --lumo-panel-elevated: @bg1;
+      --lumo-panel-inverse: @fg;
+      --lumo-layer: @bg1;
+      --lumo-notice: @bg3;
+      --lumo-overlay: @bg1;
+      --lumo-signal-danger: @red;
+      --lumo-signal-danger-text: @bg0;
+      --lumo-signal-danger-hover: mix(@fg, @red, 15%);
+      --lumo-signal-danger-pressed: mix(@fg, @red, 30%);
+      --lumo-signal-warning: @orange;
+      --lumo-signal-success: @aqua;
+      --lumo-signal-info: @blue;
+      --lumo-artifact-syntax-keyword: @red;
+      --lumo-artifact-syntax-string: @green;
+      --lumo-artifact-syntax-number: @purple;
+      --lumo-artifact-syntax-comment: @grey1;
+      --lumo-artifact-syntax-function: @green;
+      --lumo-artifact-syntax-type: @yellow;
+      --lumo-artifact-syntax-line-number: @grey0;
+      --lumo-artifact-syntax-selection: fade(@green, 30%);
+      --lumo-artifact-code-bg: @bg_dim;
+      --lumo-artifact-skeleton: @bg3;
+      --lumo-artifact-doc-tile: @bg_blue;
+      --lumo-artifact-doc-border: mix(@blue, @bg_blue, 20%);
+      --lumo-artifact-doc-icon: @blue;
+      --lumo-artifact-code-tile: @bg_purple;
+      --lumo-artifact-code-border: mix(@purple, @bg_purple, 20%);
+      --lumo-artifact-code-icon: @purple;
+      --lumo-artifact-web-tile: @bg_yellow;
+      --lumo-artifact-web-border: mix(@orange, @bg_yellow, 20%);
+      --lumo-artifact-web-icon: @orange;
+
+      /* Older names that parts of Lumo still use */
+      --background-composer-mobile: @bg1;
+      --background-light: @bg1;
+      --background-main-canvas: @bg_dim;
+      --background-upsell-button: @bg2;
+      --background-upsell-toggle: @bg3;
+      --background-upsell-toggle-button: @bg1;
+      --background-upsell-toggle-ghost-mode: @bg3;
+      --background-upsell-toggle-ghost-mode-button: @bg1;
+      --border: @bg2;
+      --border-mid: @bg4;
+      --composer-focus-outer-ring: @bg_green;
+      --composer-glow-border: @bg3;
+      --composer-hover-border: @grey0;
+      --control-border: @bg3;
+      --control-border-focus: @green;
+      --control-border-mid: @bg4;
+      --control-border-translucent: fade(@fg, 10%);
+      --control-brand-fill: @green;
+      --control-brand-fill-mid: mix(@fg, @green, 15%);
+      --control-brand-fill-strong: mix(@fg, @green, 30%);
+      --control-brand-text: @bg0;
+      --control-fill-contrast: @bg0;
+      --control-fill-low: @bg1;
+      --control-fill-mid: @bg2;
+      --control-fill-strong: @bg3;
+      --control-fill-strong-2: @bg5;
+      --control-fill-translucent: fade(@fg, 5%);
+      --glyph: @fg;
+      --glyph-brand: @green;
+      --glyph-brand-mid: @green;
+      --glyph-brand-strong: @green;
+      --glyph-contrast: @bg0;
+      --glyph-disabled: @grey0;
+      --glyph-glyph-hint: @hint;
+      --glyph-inverse: @bg0;
+      --glyph-low: @hint;
+      --glyph-mid: @weak;
+      --interaction-secondary: @orange;
+      --interaction-secondary-hover: mix(@fg, @orange, 15%);
+      --interaction-secondary-active: mix(@fg, @orange, 30%);
+      --interaction-solid-weak-custom: @bg2;
+      --interaction-solid-weak-custom-hover: @bg3;
+      --interaction-solid-weak-custom-active: @bg4;
+      --interaction-solid-weak-custom-contrast: @fg;
+      --link-norm: @green;
+      --link-hover: mix(@fg, @green, 15%);
+      --link-active: mix(@fg, @green, 30%);
+      --lumo-logo-tag-plus-background: @bg3;
+      --lumo-logo-tag-plus-text: @fg;
+      --lumo-logo-tag-pro-background: @fg;
+      --lumo-logo-tag-pro-text: @bg0;
+      --lumo-plus-logo-plus-sign-text: @purple;
+      --lumo-secondary-upsell-background: @bg2;
+      --lumo-welcome-text: @fg;
+      --markdown-code-background: @bg_dim;
+      --markdown-pre-background: @bg_dim;
+      --markdown-pre-border: @bg3;
+      --model-mode-selected-background: @bg2;
+      --reinforce-norm: @green;
+      --reinforce-hover: mix(@fg, @green, 15%);
+      --reinforce-active: mix(@fg, @green, 30%);
+      --settings-modal-upsell-background: @bg1;
+      --settings-modal-upsell-text: @weak;
+      --surface-foreground: @bg0;
+      --text-dark: @bg_dim;
+      --text-error-banner-button: @fg;
+      --text-error-banner-message: @fg;
+      --text-error-banner-title: @fg;
+      --text-markdown: @fg;
+      --text-secondary: @weak;
+      --text-strong: @fg;
+    }
+  }
+}
