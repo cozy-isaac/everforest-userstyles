@@ -2,7 +2,7 @@
 @name SearXNG Everforest
 @namespace github.com/cozy-isaac/everforest-userstyles/styles/searxng
 @homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/searxng
-@version 2026.12.24
+@version 2026.12.25
 @updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less
 @supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
 @description Everforest theme for SearXNG
@@ -159,6 +159,117 @@
     --color-doc-code: @purple;
     --color-doc-code-background: @bg_dim;
     --color-line-number: @grey1;
+
+    /*
+     * SearXNG picks these from the browser's light/dark preference, which can differ from the chosen theme.
+     * Code colors follow Everforest for Vim.
+     */
+    select {
+      @arrow: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="@{fg}" d="M128 192l128 128 128-128z"/></svg>'
+      );
+      background-image: url("data:image/svg+xml,@{arrow}");
+    }
+
+    .code-highlight {
+      .g,
+      .n,
+      .p,
+      .w,
+      .py,
+      .ge,
+      .ges,
+      .gs,
+      .err {
+        color: @fg;
+      }
+      .c,
+      .ch,
+      .cm,
+      .c1,
+      .cs,
+      .cpf,
+      .go {
+        color: @grey1;
+      }
+      .k,
+      .kd,
+      .kp,
+      .kr,
+      .ow,
+      .gd,
+      .gr,
+      .gt,
+      .ne {
+        color: @red;
+      }
+      .o,
+      .nt,
+      .gh,
+      .gu,
+      .gp,
+      .nl {
+        color: @orange;
+      }
+      .kt,
+      .nc,
+      .nn,
+      .se,
+      .ss,
+      .ld {
+        color: @yellow;
+      }
+      .nf,
+      .fm,
+      .nx,
+      .s,
+      .sa,
+      .sb,
+      .sc,
+      .dl,
+      .sd,
+      .s2,
+      .sh,
+      .si,
+      .sx,
+      .s1,
+      .sr,
+      .gi {
+        color: @green;
+      }
+      .no,
+      .na {
+        color: @aqua;
+      }
+      .nv,
+      .vc,
+      .vg,
+      .vi,
+      .vm,
+      .nb,
+      .bp {
+        color: @blue;
+      }
+      .kc,
+      .m,
+      .mb,
+      .mf,
+      .mh,
+      .mi,
+      .mo,
+      .il,
+      .l,
+      .cp,
+      .kn,
+      .nd,
+      .ni {
+        color: @purple;
+      }
+      .hll,
+      .err {
+        background-color: transparent;
+      }
+    }
 
     /* The logo is a blue image, so shift its color to @green. */
     .index .title,
