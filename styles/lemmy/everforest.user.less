@@ -2,7 +2,7 @@
 @name Lemmy Everforest
 @namespace github.com/cozy-isaac/everforest-userstyles/styles/lemmy
 @homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/lemmy
-@version 2026.12.26
+@version 2026.12.27
 @updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/lemmy/everforest.user.less
 @supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
 @description Everforest theme for Lemmy
@@ -340,6 +340,76 @@
         background-color: @green;
       }
     }
+    /* Bootstrap draws these icons as images with fixed colors, so they're redrawn here */
+    .form-check-input {
+      @tick: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="@{bg0}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6"/></svg>'
+      );
+      @dash: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="@{bg0}" stroke-linecap="round" stroke-width="3" d="M6 10h8"/></svg>'
+      );
+      @dot: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2" fill="@{bg0}"/></svg>'
+      );
+      &:checked[type="checkbox"] {
+        --bs-form-check-bg-image: url("data:image/svg+xml,@{tick}");
+      }
+      &[type="checkbox"]:indeterminate {
+        --bs-form-check-bg-image: url("data:image/svg+xml,@{dash}");
+      }
+      &:checked[type="radio"] {
+        --bs-form-check-bg-image: url("data:image/svg+xml,@{dot}");
+      }
+    }
+    .form-switch .form-check-input {
+      @off: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="3" fill="@{grey1}"/></svg>'
+      );
+      @on: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="3" fill="@{bg0}"/></svg>'
+      );
+      &,
+      &:focus,
+      &:not(:checked):not(:focus) {
+        --bs-form-switch-bg: url("data:image/svg+xml,@{off}");
+      }
+      &:checked[type] {
+        --bs-form-check-bg-image: none;
+        --bs-form-switch-bg: url("data:image/svg+xml,@{on}");
+      }
+    }
+
+    @valid: escape(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="@{green}" d="M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z"/></svg>'
+    );
+    @invalid: escape(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="@{red}"><circle cx="6" cy="6" r="4.5"/><path stroke-linejoin="round" d="M5.8 3.6h.4L6 6.5z"/><circle cx="6" cy="8.2" r=".6" fill="@{red}" stroke="none"/></svg>'
+    );
+    .was-validated .form-control:valid,
+    .form-control.is-valid {
+      border-color: @green;
+      background-image: url("data:image/svg+xml,@{valid}");
+    }
+    .was-validated .form-control:invalid,
+    .form-control.is-invalid {
+      border-color: @red;
+      background-image: url("data:image/svg+xml,@{invalid}");
+
+      &:focus {
+        box-shadow: 0 0 0 0.25rem fade(@red, 25%);
+      }
+    }
+    .was-validated .form-select:valid,
+    .form-select.is-valid {
+      border-color: @green;
+      --bs-form-select-bg-icon: url("data:image/svg+xml,@{valid}");
+    }
+    .was-validated .form-select:invalid,
+    .form-select.is-invalid {
+      border-color: @red;
+      --bs-form-select-bg-icon: url("data:image/svg+xml,@{invalid}");
+    }
+
     .nav-link:focus-visible {
       box-shadow: @ring;
     }
