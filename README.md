@@ -15,11 +15,14 @@ The cozy green [Everforest](https://github.com/sainnhe/everforest) color scheme,
 
 | Site                                           |                                                                                                                 |                                        |
 | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| [Lemmy](https://github.com/LemmyNet/lemmy-ui)  | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/lemmy/everforest.user.less)   | [Preview](styles/lemmy/preview.webp)   |
 | [Nitter](https://codeberg.org/shitter/shitter) | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/nitter/everforest.user.less)  | [Preview](styles/nitter/preview.webp)  |
 | [Redlib](https://github.com/redlib-org/redlib) | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/redlib/everforest.user.less)  | [Preview](styles/redlib/preview.webp)  |
 | [SearXNG](https://github.com/searxng/searxng)  | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less) | [Preview](styles/searxng/preview.webp) |
 
 More sites are on the way. Each one is added once it's been updated and tested.
+
+**Lemmy has only been tested without an account.** Pages you need to log in for, such as settings, your inbox and the post editor, may have colors that look off. If you find one, please [open an issue](https://github.com/cozy-isaac/everforest-userstyles/issues).
 
 ## Pick your themes
 
@@ -31,7 +34,7 @@ Click the gear next to a style in Stylus, then choose one theme for light mode a
 
 ## Use it on another server
 
-Nitter, Redlib and SearXNG run on many domains, and only some are included. To add yours, open the style's settings in Stylus and add it under **Custom included sites**, for example `*://searxng.example.com/*`.
+Lemmy, Nitter, Redlib and SearXNG run on many domains, and only some are included. To add yours, open the style's settings in Stylus and add it under **Custom included sites**, for example `*://searxng.example.com/*`.
 
 ## Something look wrong?
 

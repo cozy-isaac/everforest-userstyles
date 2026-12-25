@@ -1,0 +1,404 @@
+/* ==UserStyle==
+@name Lemmy Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/lemmy
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/lemmy
+@version 2026.12.26
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/lemmy/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for Lemmy
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document domain("lemmy.world"),
+  domain("lemmy.zip"),
+  domain("sh.itjust.works"),
+  domain("lemmy.ml"),
+  domain("feddit.org"),
+  domain("lemmy.ca"),
+  domain("hexbear.net"),
+  domain("lemmy.dbzer0.com"),
+  domain("lemmy.blahaj.zone"),
+  domain("programming.dev"),
+  domain("discuss.tchncs.de"),
+  domain("lemmygrad.ml"),
+  domain("sopuli.xyz"),
+  domain("lemmy.today") {
+  :root {
+    @media (prefers-color-scheme: light) {
+      #everforest(@whenLight);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@whenDark);
+    }
+
+    /* Follows the theme picked in Lemmy's settings */
+    &[data-bs-theme="light"] {
+      #everforest(@whenLight);
+    }
+    &[data-bs-theme="dark"] {
+      #everforest(@whenDark);
+    }
+  }
+
+  /* Bootstrap also wants many colors as "r, g, b" */
+  #rgb(@name, @color) {
+    @r: red(@color);
+    @g: green(@color);
+    @b: blue(@color);
+    --bs-@{name}: @color;
+    --bs-@{name}-rgb: ~"@{r}, @{g}, @{b}";
+  }
+
+  #role(@name, @color, @subtle) {
+    #rgb(@name, @color);
+    --bs-@{name}-text-emphasis: @color;
+    --bs-@{name}-bg-subtle: @subtle;
+    --bs-@{name}-border-subtle: mix(@color, @subtle, 40%);
+  }
+
+  #button(@name, @color, @text, @hover) {
+    .btn-@{name} {
+      --bs-btn-color: @text;
+      --bs-btn-bg: @color;
+      --bs-btn-border-color: @color;
+      --bs-btn-hover-color: @text;
+      --bs-btn-hover-bg: @hover;
+      --bs-btn-hover-border-color: @hover;
+      --bs-btn-active-color: @text;
+      --bs-btn-active-bg: @hover;
+      --bs-btn-active-border-color: @hover;
+      --bs-btn-disabled-color: @text;
+      --bs-btn-disabled-bg: @color;
+      --bs-btn-disabled-border-color: @color;
+    }
+  }
+
+  #outline-button(@name, @color, @text) {
+    .btn-outline-@{name} {
+      --bs-btn-color: @color;
+      --bs-btn-border-color: @color;
+      --bs-btn-hover-color: @text;
+      --bs-btn-hover-bg: @color;
+      --bs-btn-hover-border-color: @color;
+      --bs-btn-active-color: @text;
+      --bs-btn-active-bg: @color;
+      --bs-btn-active-border-color: @color;
+      --bs-btn-disabled-color: @color;
+      --bs-btn-disabled-border-color: @color;
+    }
+  }
+
+  /* Bootstrap hard-codes these, so they don't follow its color variables */
+  #link-hover(@name, @color) {
+    .link-@{name}:hover,
+    .link-@{name}:focus {
+      color: @color !important;
+      text-decoration-color: @color !important;
+    }
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+    #lib.defaults();
+
+    @ring: 0 0 0 0.25rem fade(@green, 25%);
+
+    #rgb(body-color, @fg);
+    #rgb(body-bg, @bg0);
+    #rgb(emphasis-color, @fg);
+    #rgb(secondary-color, @grey2);
+    #rgb(secondary-bg, @bg1);
+    #rgb(tertiary-color, @grey1);
+    #rgb(tertiary-bg, @bg_dim);
+    #rgb(link-color, @green);
+    #rgb(link-hover-color, @aqua);
+    #role(primary, @green, @bg_green);
+    #role(secondary, @grey2, @bg2);
+    #role(success, @aqua, @bg_green);
+    #role(info, @blue, @bg_blue);
+    #role(warning, @yellow, @bg_yellow);
+    #role(danger, @red, @bg_red);
+    #role(light, @bg2, @bg1);
+    #role(dark, @fg, @bg3);
+    --bs-light-text-emphasis: @fg;
+    --bs-gray: @grey2;
+    --bs-heading-color: @fg;
+    --bs-code-color: @purple;
+    --bs-highlight-color: @fg;
+    --bs-highlight-bg: @bg_yellow;
+    --bs-border-color: @bg3;
+    --bs-border-color-translucent: @bg3;
+    --bs-focus-ring-color: fade(@green, 25%);
+    --bs-form-valid-color: @green;
+    --bs-form-valid-border-color: @green;
+    --bs-form-invalid-color: @red;
+    --bs-form-invalid-border-color: @red;
+
+    /* Lines beside nested comments */
+    --comment-node-1-color: @red;
+    --comment-node-2-color: @orange;
+    --comment-node-3-color: @yellow;
+    --comment-node-4-color: @green;
+    --comment-node-5-color: @aqua;
+    --comment-node-6-color: @blue;
+    --comment-node-7-color: @purple;
+
+    #button(primary, @green, @bg0, mix(@green, @fg, 80%));
+    #button(secondary, @bg3, @fg, @bg4);
+    #button(success, @aqua, @bg0, mix(@aqua, @fg, 80%));
+    #button(info, @blue, @bg0, mix(@blue, @fg, 80%));
+    #button(warning, @yellow, @bg0, mix(@yellow, @fg, 80%));
+    #button(danger, @red, @bg0, mix(@red, @fg, 80%));
+    #button(light, @bg2, @fg, @bg3);
+    #button(dark, @bg4, @fg, @bg5);
+    #outline-button(secondary, @grey2, @bg0);
+    #outline-button(danger, @red, @bg0);
+    #outline-button(dark, @fg, @bg0);
+    .btn-outline-dark {
+      --bs-btn-border-color: @bg5;
+    }
+    .btn-link {
+      --bs-btn-disabled-color: @grey1;
+    }
+
+    #link-hover(primary, @aqua);
+    #link-hover(secondary, @fg);
+    #link-hover(success, @green);
+    #link-hover(info, @aqua);
+    #link-hover(warning, @orange);
+    #link-hover(danger, @orange);
+    #link-hover(light, @fg);
+    #link-hover(dark, @green);
+
+    .text-bg-primary,
+    .text-bg-secondary,
+    .text-bg-success,
+    .text-bg-info,
+    .text-bg-warning,
+    .text-bg-danger,
+    .text-bg-dark {
+      color: @bg0 !important;
+    }
+    .text-bg-light {
+      color: @fg !important;
+    }
+
+    .alert {
+      --bs-alert-color: @fg;
+      --bs-alert-link-color: @fg;
+    }
+
+    .card {
+      --bs-card-color: @fg;
+      --bs-card-cap-color: @fg;
+      --bs-card-title-color: @fg;
+      --bs-card-border-color: @bg3;
+      color: @fg;
+      --bs-card-bg: @bg_dim;
+      --bs-card-cap-bg: @bg1;
+    }
+
+    .navbar {
+      --bs-navbar-color: @fg;
+      --bs-navbar-hover-color: @green;
+      --bs-navbar-active-color: @green;
+      --bs-navbar-brand-color: @fg;
+      --bs-navbar-brand-hover-color: @green;
+    }
+
+    .dropdown-menu {
+      --bs-dropdown-color: @fg;
+      --bs-dropdown-border-color: @bg3;
+      --bs-dropdown-divider-bg: @bg3;
+      --bs-dropdown-bg: @bg_dim;
+      --bs-dropdown-link-color: @fg;
+      --bs-dropdown-link-hover-color: @green;
+      --bs-dropdown-link-hover-bg: @bg1;
+      --bs-dropdown-link-active-color: @bg0;
+      --bs-dropdown-link-active-bg: @green;
+      --bs-dropdown-header-color: @grey2;
+    }
+
+    hr {
+      border-color: @bg3;
+    }
+
+    .table {
+      --bs-table-color: @fg;
+      --bs-table-border-color: @bg3;
+      border-color: @bg3;
+    }
+
+    .nav-tabs {
+      --bs-nav-tabs-border-color: @bg3;
+      --bs-nav-tabs-link-hover-border-color: @bg3 @bg3 transparent;
+      --bs-nav-tabs-link-active-bg: @bg0;
+      --bs-nav-tabs-link-active-border-color: @bg3 @bg3 @bg0;
+      --bs-nav-tabs-link-active-color: @green;
+    }
+    .nav-pills {
+      --bs-nav-pills-link-active-color: @bg0;
+      --bs-nav-pills-link-active-bg: @green;
+    }
+    .nav {
+      --bs-nav-link-disabled-color: @grey1;
+    }
+    .list-group {
+      --bs-list-group-color: @fg;
+      --bs-list-group-bg: @bg_dim;
+      --bs-list-group-border-color: @bg3;
+      --bs-list-group-action-color: @fg;
+      --bs-list-group-action-hover-color: @fg;
+      --bs-list-group-action-hover-bg: @bg1;
+      --bs-list-group-disabled-color: @grey1;
+      --bs-list-group-disabled-bg: @bg_dim;
+      --bs-list-group-active-color: @bg0;
+      --bs-list-group-active-bg: @green;
+      --bs-list-group-active-border-color: @green;
+    }
+    .pagination {
+      --bs-pagination-active-color: @bg0;
+      --bs-pagination-active-bg: @green;
+      --bs-pagination-active-border-color: @green;
+    }
+    .progress,
+    .progress-stacked {
+      --bs-progress-bg: @bg2;
+      --bs-progress-bar-color: @bg0;
+      --bs-progress-bar-bg: @green;
+    }
+
+    .modal {
+      --bs-modal-color: @fg;
+      --bs-modal-bg: @bg0;
+      --bs-modal-border-color: @bg3;
+      --bs-modal-header-border-color: @bg3;
+      --bs-modal-footer-border-color: @bg3;
+    }
+    .offcanvas {
+      --bs-offcanvas-color: @fg;
+      --bs-offcanvas-bg: @bg0;
+      --bs-offcanvas-border-color: @bg3;
+    }
+    .toast {
+      --bs-toast-color: @fg;
+      --bs-toast-bg: @bg1;
+      --bs-toast-border-color: @bg3;
+      --bs-toast-header-color: @fg;
+      --bs-toast-header-bg: @bg2;
+    }
+
+    .input-group-text {
+      color: @fg;
+      border-color: @bg3;
+      background-color: @bg1;
+    }
+    .form-control::file-selector-button {
+      color: @fg;
+      background-color: @bg2;
+    }
+    .form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+      background-color: @bg3;
+    }
+
+    .form-control,
+    .form-select {
+      color: @fg;
+      border-color: @bg3;
+      background-color: @bg_dim;
+
+      &:focus {
+        border-color: @green;
+        box-shadow: @ring;
+      }
+    }
+    .form-select {
+      @arrow: escape(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="none" stroke="@{fg}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 5 6 6 6-6"/></svg>'
+      );
+      --bs-form-select-bg-img: url("data:image/svg+xml,@{arrow}");
+    }
+    .form-check-input {
+      border-color: @bg5;
+      background-color: @bg_dim;
+
+      &:focus {
+        border-color: @green;
+        box-shadow: @ring;
+      }
+      &:checked,
+      &[type="checkbox"]:indeterminate {
+        border-color: @green;
+        background-color: @green;
+      }
+    }
+    .nav-link:focus-visible {
+      box-shadow: @ring;
+    }
+
+    /* Bootstrap picks this from its own light/dark setting, which can differ from the chosen theme */
+    .btn-close {
+      filter: if((@mode = dark), ~"invert(1) grayscale(100%) brightness(200%)", none);
+    }
+
+    /* Code blocks follow Everforest for Vim */
+    .hljs {
+      color: @fg;
+      background: @bg_dim;
+    }
+    .hljs-comment,
+    .hljs-quote,
+    .hljs-meta {
+      color: @grey1;
+    }
+    .hljs-keyword,
+    .hljs-deletion {
+      color: @red;
+    }
+    .hljs-operator,
+    .hljs-tag,
+    .hljs-name,
+    .hljs-section {
+      color: @orange;
+    }
+    .hljs-type,
+    .hljs-class .hljs-title,
+    .hljs-title.class_,
+    .hljs-selector-class {
+      color: @yellow;
+    }
+    .hljs-title,
+    .hljs-string,
+    .hljs-regexp,
+    .hljs-addition {
+      color: @green;
+    }
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-property,
+    .hljs-symbol,
+    .hljs-link {
+      color: @aqua;
+    }
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-built_in,
+    .hljs-selector-id {
+      color: @blue;
+    }
+    .hljs-number,
+    .hljs-literal,
+    .hljs-doctag,
+    .hljs-bullet {
+      color: @purple;
+    }
+  }
+}
