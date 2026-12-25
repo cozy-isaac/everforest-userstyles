@@ -1,21 +1,29 @@
+<div align="center">
+
 # Everforest userstyles
 
-The [Everforest](https://github.com/sainnhe/everforest) color scheme for websites, in light and dark variants with soft, medium and hard contrast.
+The cozy green [Everforest](https://github.com/sainnhe/everforest) color scheme, for the websites you use every day.
+
+<img src="styles/searxng/preview.webp" width="800" alt="SearXNG search results, half in Everforest's light theme and half in its dark theme">
+
+</div>
 
 ## Install
 
 1. Add [Stylus](https://github.com/openstyles/stylus) to your browser.
 2. Click a link below, then click **Install style**.
 
-| Site | |
-|---|---|
-| SearXNG | [Install](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less) |
+| Site                                          |                                                                                                                 |                                        |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| [SearXNG](https://github.com/searxng/searxng) | [**Install**](https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less) | [Preview](styles/searxng/preview.webp) |
 
-More sites are on the way.
+More sites are on the way. Each one is added once it's been updated and tested.
 
-## Choose your colors
+## Pick your themes
 
-Click the gear next to a style in Stylus. You pick one theme for light mode and one for dark mode.
+<img src="assets/themes.svg" width="800" alt="The six Everforest themes: light and dark, each in soft, medium and hard contrast">
+
+Click the gear next to a style in Stylus, then choose one theme for light mode and one for dark mode.
 
 **Light or dark** is automatic by default: styles follow the site's own setting where they can, and your browser's everywhere else. If you always get the light theme, choose **Always dark**. Firefox with `privacy.resistFingerprinting` turned on, and browsers based on it such as LibreWolf, tell every site you prefer light.
 
@@ -23,21 +31,14 @@ Click the gear next to a style in Stylus. You pick one theme for light mode and 
 
 SearXNG runs on many domains, and only some are included. To add yours, open the style's settings in Stylus and add it under **Custom included sites**, for example `*://searxng.example.com/*`.
 
-## Contributing
+## Something look wrong?
 
-You need Node.js 22 or later. Run `npm install` first.
+Sites change, and styles break. [Open an issue](https://github.com/cozy-isaac/everforest-userstyles/issues) with the site, the page and a screenshot if you can. To fix it yourself or add a site, see [Contributing](CONTRIBUTING.md).
 
-| Command | What it does |
-|---|---|
-| `npm run check` | Checks and compiles every style with every theme |
-| `npm run build` | Creates copies in `dist/` that you can paste into Stylus to test changes before pushing |
-| `npm run check:upstream` | Reports changes to the Everforest palette or a site's color variables |
+## Thanks to
 
-- **New site:** copy `template/everforest.user.less` into `styles/<site>/` and replace every `SITE`. If the site has its own color variables, add `upstream/<site>.json` so changes get reported.
-- **Colors:** use the variables in [`lib/v1.less`](lib/v1.less), never hex codes.
-- **Site variables first:** set a site's own color variables where it has them. Class names change more often.
-- **Releases:** raise `@version` whenever a style changes, or Stylus won't offer the update.
-- **Library changes:** Stylus loads the library when it compiles a style, so raise `@version` on every affected style to get the change to everyone.
+- [sainnhe](https://github.com/sainnhe) for creating [Everforest](https://github.com/sainnhe/everforest)
+- [Catppuccin userstyles](https://github.com/catppuccin/userstyles), which inspired how this project is set up
 
 ## License
 
