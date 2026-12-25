@@ -58,6 +58,12 @@ for (const site of sites) {
       expect(setting?.default === fallback, `${name} must default to ${fallback}`);
     }
 
+    const appearance = meta.vars?.appearance;
+    const choices = appearance?.options?.map((option) => option.value).join();
+    expect(choices === "auto,light,dark", "appearance must offer: auto, light, dark");
+    expect(appearance?.default === "auto", "appearance must default to auto");
+    expect(!/#everforest\(@(light|dark)Theme\)/.test(source), "use @whenLight and @whenDark");
+
     for (const hex of source.toLowerCase().match(/#[0-9a-f]{6}\b/g) ?? []) {
       expect(!palette.has(hex), `${hex} is an Everforest color; use its variable instead`);
     }
@@ -65,7 +71,7 @@ for (const site of sites) {
     const checkboxes = Object.values(meta.vars ?? {}).filter((v) => v.type === "checkbox");
     for (const theme of themes) {
       for (const on of ["0", "1"]) {
-        const vars = { lightTheme: theme, darkTheme: theme };
+        const vars = { appearance: "auto", lightTheme: theme, darkTheme: theme };
         for (const { name } of checkboxes) vars[name] = on;
         const css = postcss.parse(await compile(inlineLib(source), vars));
         const outside = css.nodes.filter((n) => n.type !== "comment" && n.name !== "-moz-document");

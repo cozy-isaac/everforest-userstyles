@@ -191,6 +191,13 @@
   };
 };
 
+/*
+ * Use @whenLight and @whenDark in place of @lightTheme and @darkTheme, so "Always light" and "Always dark" work.
+ * Some browsers never report dark mode, for example Firefox with privacy.resistFingerprinting.
+ */
+@whenLight: if((@appearance = dark), @darkTheme, @lightTheme);
+@whenDark: if((@appearance = light), @lightTheme, @darkTheme);
+
 #lib {
   // Puts every color in scope, plus @mode (light or dark). Needs @theme to be set.
   .palette() {

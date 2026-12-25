@@ -10,6 +10,7 @@
 @license MIT
 
 @preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
 @var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
 @var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
 ==/UserStyle== */
@@ -30,21 +31,22 @@
   url-prefix("https://sx.catgirl.cloud/"),
   url-prefix("https://www.gruble.de/")
 {
-  :root.theme-auto {
+  /* Automatic, and any custom theme an instance has added. */
+  :root:not(.theme-light, .theme-dark, .theme-black) {
     @media (prefers-color-scheme: light) {
-      #everforest(@lightTheme);
+      #everforest(@whenLight);
     }
     @media (prefers-color-scheme: dark) {
-      #everforest(@darkTheme);
+      #everforest(@whenDark);
     }
   }
 
   :root.theme-light {
-    #everforest(@lightTheme);
+    #everforest(@whenLight);
   }
   :root.theme-dark,
   :root.theme-black {
-    #everforest(@darkTheme);
+    #everforest(@whenDark);
   }
 
   #everforest(@theme) {
@@ -55,7 +57,7 @@
     --color-base-background: @bg0;
     --color-base-background-mobile: @bg0;
     --color-url-font: @green;
-    --color-url-visited-font: @green;
+    --color-url-visited-font: @purple;
     --color-header-background: @bg_dim;
     --color-header-border: @bg_dim;
     --color-footer-background: @bg_dim;
@@ -98,7 +100,7 @@
     --color-result-description-highlight-font: @fg;
     --color-result-link-font: @green;
     --color-result-link-font-highlight: @green;
-    --color-result-link-visited-font: @green;
+    --color-result-link-visited-font: @purple;
     --color-result-publishdate-font: @grey2;
     --color-result-engines-font: @grey2;
     --color-result-search-url-border: @grey0;

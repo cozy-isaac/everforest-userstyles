@@ -15,9 +15,9 @@ More sites are on the way.
 
 ## Choose your colors
 
-Click the gear next to a style in Stylus. You pick one theme for light mode and one for dark mode. To use the same theme all the time, pick it for both.
+Click the gear next to a style in Stylus. You pick one theme for light mode and one for dark mode.
 
-Styles follow the site's own light/dark setting where they can, and your system's setting everywhere else.
+**Light or dark** is automatic by default: styles follow the site's own setting where they can, and your browser's everywhere else. If you always get the light theme, choose **Always dark**. Firefox with `privacy.resistFingerprinting` turned on, and browsers based on it such as LibreWolf, tell every site you prefer light.
 
 ## Use it on another server
 

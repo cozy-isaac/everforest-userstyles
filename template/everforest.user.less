@@ -10,6 +10,7 @@
 @license MIT
 
 @preprocessor less
+@var select appearance "Light or dark" ["auto:Automatic*", "light:Always light", "dark:Always dark"]
 @var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
 @var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
 ==/UserStyle== */
@@ -20,10 +21,10 @@
   /* If the site has its own light/dark switch, use its class or attribute instead. */
   :root {
     @media (prefers-color-scheme: light) {
-      #everforest(@lightTheme);
+      #everforest(@whenLight);
     }
     @media (prefers-color-scheme: dark) {
-      #everforest(@darkTheme);
+      #everforest(@whenDark);
     }
   }
 
