@@ -1,0 +1,36 @@
+/* ==UserStyle==
+@name SITE Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/SITE
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/SITE
+@version 2026.1.1
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/SITE/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for SITE
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document domain("example.com") {
+  /* If the site has its own light/dark switch, use its class or attribute instead. */
+  :root {
+    @media (prefers-color-scheme: light) {
+      #everforest(@lightTheme);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@darkTheme);
+    }
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+    #lib.defaults();
+
+    /* Set the site's own color variables first. Only target classes where there isn't one. */
+  }
+}

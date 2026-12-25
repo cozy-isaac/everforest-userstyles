@@ -1,0 +1,242 @@
+/*
+ * Everforest standard library for userstyles, version 1.
+ *
+ * Colors come from https://github.com/sainnhe/everforest and use the same names.
+ * `npm run check:upstream` compares them with the original.
+ *
+ * Installed styles load this file directly, so don't rename or remove anything here.
+ * Breaking changes belong in a new v2.less.
+ */
+
+@everforest: {
+  @light_soft: {
+    @mode: light;
+    @bg_dim: #e5dfc5;
+    @bg0: #f3ead3;
+    @bg1: #eae4ca;
+    @bg2: #e5dfc5;
+    @bg3: #ddd8be;
+    @bg4: #d8d3ba;
+    @bg5: #b9c0ab;
+    @bg_visual: #e1e4bd;
+    @bg_red: #fadbd0;
+    @bg_yellow: #f1e4c5;
+    @bg_green: #e5e6c5;
+    @bg_blue: #e1e7dd;
+    @bg_purple: #f1ddd4;
+    @fg: #5c6a72;
+    @red: #f85552;
+    @orange: #f57d26;
+    @yellow: #dfa000;
+    @green: #8da101;
+    @aqua: #35a77c;
+    @blue: #3a94c5;
+    @purple: #df69ba;
+    @grey0: #a6b0a0;
+    @grey1: #939f91;
+    @grey2: #829181;
+    @statusline1: #93b259;
+    @statusline2: #708089;
+    @statusline3: #e66868;
+  };
+  @light_medium: {
+    @mode: light;
+    @bg_dim: #efebd4;
+    @bg0: #fdf6e3;
+    @bg1: #f4f0d9;
+    @bg2: #efebd4;
+    @bg3: #e6e2cc;
+    @bg4: #e0dcc7;
+    @bg5: #bdc3af;
+    @bg_visual: #eaedc8;
+    @bg_red: #fde3da;
+    @bg_yellow: #faedcd;
+    @bg_green: #f0f1d2;
+    @bg_blue: #e9f0e9;
+    @bg_purple: #fae8e2;
+    @fg: #5c6a72;
+    @red: #f85552;
+    @orange: #f57d26;
+    @yellow: #dfa000;
+    @green: #8da101;
+    @aqua: #35a77c;
+    @blue: #3a94c5;
+    @purple: #df69ba;
+    @grey0: #a6b0a0;
+    @grey1: #939f91;
+    @grey2: #829181;
+    @statusline1: #93b259;
+    @statusline2: #708089;
+    @statusline3: #e66868;
+  };
+  @light_hard: {
+    @mode: light;
+    @bg_dim: #f2efdf;
+    @bg0: #fffbef;
+    @bg1: #f8f5e4;
+    @bg2: #f2efdf;
+    @bg3: #edeada;
+    @bg4: #e8e5d5;
+    @bg5: #bec5b2;
+    @bg_visual: #f0f2d4;
+    @bg_red: #ffe7de;
+    @bg_yellow: #fef2d5;
+    @bg_green: #f3f5d9;
+    @bg_blue: #ecf5ed;
+    @bg_purple: #fceced;
+    @fg: #5c6a72;
+    @red: #f85552;
+    @orange: #f57d26;
+    @yellow: #dfa000;
+    @green: #8da101;
+    @aqua: #35a77c;
+    @blue: #3a94c5;
+    @purple: #df69ba;
+    @grey0: #a6b0a0;
+    @grey1: #939f91;
+    @grey2: #829181;
+    @statusline1: #93b259;
+    @statusline2: #708089;
+    @statusline3: #e66868;
+  };
+  @dark_soft: {
+    @mode: dark;
+    @bg_dim: #293136;
+    @bg0: #333c43;
+    @bg1: #3a464c;
+    @bg2: #434f55;
+    @bg3: #4d5960;
+    @bg4: #555f66;
+    @bg5: #5d6b66;
+    @bg_visual: #5c3f4f;
+    @bg_red: #59464c;
+    @bg_yellow: #55544a;
+    @bg_green: #48584e;
+    @bg_blue: #3f5865;
+    @bg_purple: #4e4953;
+    @fg: #d3c6aa;
+    @red: #e67e80;
+    @orange: #e69875;
+    @yellow: #dbbc7f;
+    @green: #a7c080;
+    @aqua: #83c092;
+    @blue: #7fbbb3;
+    @purple: #d699b6;
+    @grey0: #7a8478;
+    @grey1: #859289;
+    @grey2: #9da9a0;
+    @statusline1: #a7c080;
+    @statusline2: #d3c6aa;
+    @statusline3: #e67e80;
+  };
+  @dark_medium: {
+    @mode: dark;
+    @bg_dim: #232a2e;
+    @bg0: #2d353b;
+    @bg1: #343f44;
+    @bg2: #3d484d;
+    @bg3: #475258;
+    @bg4: #4f585e;
+    @bg5: #56635f;
+    @bg_visual: #543a48;
+    @bg_red: #514045;
+    @bg_yellow: #4d4c43;
+    @bg_green: #425047;
+    @bg_blue: #3a515d;
+    @bg_purple: #4a444e;
+    @fg: #d3c6aa;
+    @red: #e67e80;
+    @orange: #e69875;
+    @yellow: #dbbc7f;
+    @green: #a7c080;
+    @aqua: #83c092;
+    @blue: #7fbbb3;
+    @purple: #d699b6;
+    @grey0: #7a8478;
+    @grey1: #859289;
+    @grey2: #9da9a0;
+    @statusline1: #a7c080;
+    @statusline2: #d3c6aa;
+    @statusline3: #e67e80;
+  };
+  @dark_hard: {
+    @mode: dark;
+    @bg_dim: #1e2326;
+    @bg0: #272e33;
+    @bg1: #2e383c;
+    @bg2: #374145;
+    @bg3: #414b50;
+    @bg4: #495156;
+    @bg5: #4f5b58;
+    @bg_visual: #4c3743;
+    @bg_red: #493b40;
+    @bg_yellow: #45443c;
+    @bg_green: #3c4841;
+    @bg_blue: #384b55;
+    @bg_purple: #463f48;
+    @fg: #d3c6aa;
+    @red: #e67e80;
+    @orange: #e69875;
+    @yellow: #dbbc7f;
+    @green: #a7c080;
+    @aqua: #83c092;
+    @blue: #7fbbb3;
+    @purple: #d699b6;
+    @grey0: #7a8478;
+    @grey1: #859289;
+    @grey2: #9da9a0;
+    @statusline1: #a7c080;
+    @statusline2: #d3c6aa;
+    @statusline3: #e67e80;
+  };
+};
+
+#lib {
+  // Puts every color in scope, plus @mode (light or dark). Needs @theme to be set.
+  .palette() {
+    @mode: @everforest[@@theme][@mode];
+    @bg_dim: @everforest[@@theme][@bg_dim];
+    @bg0: @everforest[@@theme][@bg0];
+    @bg1: @everforest[@@theme][@bg1];
+    @bg2: @everforest[@@theme][@bg2];
+    @bg3: @everforest[@@theme][@bg3];
+    @bg4: @everforest[@@theme][@bg4];
+    @bg5: @everforest[@@theme][@bg5];
+    @bg_visual: @everforest[@@theme][@bg_visual];
+    @bg_red: @everforest[@@theme][@bg_red];
+    @bg_yellow: @everforest[@@theme][@bg_yellow];
+    @bg_green: @everforest[@@theme][@bg_green];
+    @bg_blue: @everforest[@@theme][@bg_blue];
+    @bg_purple: @everforest[@@theme][@bg_purple];
+    @fg: @everforest[@@theme][@fg];
+    @red: @everforest[@@theme][@red];
+    @orange: @everforest[@@theme][@orange];
+    @yellow: @everforest[@@theme][@yellow];
+    @green: @everforest[@@theme][@green];
+    @aqua: @everforest[@@theme][@aqua];
+    @blue: @everforest[@@theme][@blue];
+    @purple: @everforest[@@theme][@purple];
+    @grey0: @everforest[@@theme][@grey0];
+    @grey1: @everforest[@@theme][@grey1];
+    @grey2: @everforest[@@theme][@grey2];
+    @statusline1: @everforest[@@theme][@statusline1];
+    @statusline2: @everforest[@@theme][@statusline2];
+    @statusline3: @everforest[@@theme][@statusline3];
+  }
+
+  // Basics most sites need. Call after .palette().
+  .defaults() {
+    color-scheme: @mode;
+
+    ::selection {
+      background-color: fade(@green, 30%);
+    }
+
+    input,
+    textarea {
+      &::placeholder {
+        color: @grey1 !important;
+      }
+    }
+  }
+}

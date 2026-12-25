@@ -1,0 +1,255 @@
+/* ==UserStyle==
+@name SearXNG Everforest
+@namespace github.com/cozy-isaac/everforest-userstyles/styles/searxng
+@homepageURL https://github.com/cozy-isaac/everforest-userstyles/tree/main/styles/searxng
+@version 2026.12.24
+@updateURL https://github.com/cozy-isaac/everforest-userstyles/raw/main/styles/searxng/everforest.user.less
+@supportURL https://github.com/cozy-isaac/everforest-userstyles/issues
+@description Everforest theme for SearXNG
+@author cozy-isaac
+@license MIT
+
+@preprocessor less
+@var select lightTheme "Light theme" ["light_soft:Light Soft", "light_medium:Light Medium*", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium", "dark_hard:Dark Hard"]
+@var select darkTheme "Dark theme" ["light_soft:Light Soft", "light_medium:Light Medium", "light_hard:Light Hard", "dark_soft:Dark Soft", "dark_medium:Dark Medium*", "dark_hard:Dark Hard"]
+==/UserStyle== */
+
+@import "https://raw.githubusercontent.com/cozy-isaac/everforest-userstyles/main/lib/v1.less";
+
+@-moz-document url-prefix("http://ransack.i2p/"),
+  url-prefix("https://darmarit.org/searx/"),
+  url-prefix("https://de.xcxc.ml/"),
+  url-prefix("https://dynabyte.ca/"),
+  url-prefix("https://etsi.me/"),
+  url-prefix("https://icanfindit.online/"),
+  url-prefix("https://jackgoss.xyz/"),
+  url-prefix("https://jsearch.pw/"),
+  url-prefix("https://metasearch.nl/"),
+  url-prefix("https://northboot.xyz/"),
+  url-prefix("https://notsearch.uk/"),
+  url-prefix("https://opnxng.com/"),
+  url-prefix("https://paulgo.io/"),
+  url-prefix("https://priv.au/"),
+  url-prefix("https://privatus.live/"),
+  url-prefix("https://s.frlt.one/"),
+  url-prefix("https://s.zhaocloud.net/"),
+  url-prefix("https://saber.tk/"),
+  url-prefix("https://search.0relay.com/"),
+  url-prefix("https://search.affusio.com/"),
+  url-prefix("https://search.bus-hit.me/"),
+  url-prefix("https://search.callmeecho.dev/"),
+  url-prefix("https://search.chemicals-in-the-water.eu/"),
+  url-prefix("https://search.cronobox.one/"),
+  url-prefix("https://search.disroot.org/"),
+  url-prefix("https://search.ethibox.fr/"),
+  url-prefix("https://search.gcomm.ch/"),
+  url-prefix("https://search.kiwitalk.de/"),
+  url-prefix("https://search.mdosch.de/"),
+  url-prefix("https://search.mpx.wtf/"),
+  url-prefix("https://search.neet.works/"),
+  url-prefix("https://search.ononoki.org/"),
+  url-prefix("https://search.privacyguides.net/"),
+  url-prefix("https://search.projectsegfau.lt/"),
+  url-prefix("https://search.rabbit-company.com/"),
+  url-prefix("https://search.rhscze.cf/"),
+  url-prefix("https://search.rowie.at/"),
+  url-prefix("https://search.sapti.me/"),
+  url-prefix("https://search.serginho.dev/"),
+  url-prefix("https://search.smnz.de/"),
+  url-prefix("https://search.snopyta.org/"),
+  url-prefix("https://search.stinpriza.org/"),
+  url-prefix("https://search.teamriverbubbles.com/"),
+  url-prefix("https://search.trom.tf/"),
+  url-prefix("https://search.unlocked.link/"),
+  url-prefix("https://search.uspersec.com/"),
+  url-prefix("https://search.vidhukant.xyz/"),
+  url-prefix("https://search.zzls.xyz/"),
+  url-prefix("https://searx.baczek.me/"),
+  url-prefix("https://searx.be/"),
+  url-prefix("https://searx.becomesovran.com/"),
+  url-prefix("https://searx.bissisoft.com/"),
+  url-prefix("https://searx.chocoflan.net/"),
+  url-prefix("https://searx.divided-by-zero.eu/"),
+  url-prefix("https://searx.dresden.network/"),
+  url-prefix("https://searx.ebnar.xyz/"),
+  url-prefix("https://searx.ericaftereric.top/"),
+  url-prefix("https://searx.esmailelbob.xyz/"),
+  url-prefix("https://searx.fi/"),
+  url-prefix("https://searx.fmac.xyz/"),
+  url-prefix("https://searx.fossencdi.org/"),
+  url-prefix("https://searx.gnous.eu/"),
+  url-prefix("https://searx.gnu.style/"),
+  url-prefix("https://searx.kujonello.cf/"),
+  url-prefix("https://searx.mastodontech.de/"),
+  url-prefix("https://searx.mha.fi/"),
+  url-prefix("https://searx.mistli.net/"),
+  url-prefix("https://searx.mxchange.org/"),
+  url-prefix("https://searx.nakhan.net/"),
+  url-prefix("https://searx.namejeff.xyz/"),
+  url-prefix("https://searx.netzspielplatz.de/"),
+  url-prefix("https://searx.nixnet.services/"),
+  url-prefix("https://searx.org/"),
+  url-prefix("https://searx.orion-hub.fr/"),
+  url-prefix("https://searx.priv.pw/"),
+  url-prefix("https://searx.prvcy.eu/"),
+  url-prefix("https://searx.rimkus.it/"),
+  url-prefix("https://searx.roflcopter.fr/"),
+  url-prefix("https://searx.ru/"),
+  url-prefix("https://searx.run/"),
+  url-prefix("https://searx.semipvt.com/"),
+  url-prefix("https://searx.sethforprivacy.com/"),
+  url-prefix("https://searx.sev.monster/"),
+  url-prefix("https://searx.slipfox.xyz/searx/"),
+  url-prefix("https://searx.sp-codes.de/"),
+  url-prefix("https://searx.stuehieyr.com/"),
+  url-prefix("https://searx.tiekoetter.com/"),
+  url-prefix("https://searx.tuxcloud.net/"),
+  url-prefix("https://searx.tyil.nl/"),
+  url-prefix("https://searx.vanwa.tech/"),
+  url-prefix("https://searx.webheberg.info/"),
+  url-prefix("https://searx.xyz/"),
+  url-prefix("https://searx.zapashcanon.fr/"),
+  url-prefix("https://searx.zcyph.cc/"),
+  url-prefix("https://searxng.ir/"),
+  url-prefix("https://searxng.nicfab.eu/"),
+  url-prefix("https://searxng.zackptg5.com/"),
+  url-prefix("https://serx.ml/"),
+  url-prefix("https://sh0.it/"),
+  url-prefix("https://soek.allesbeste.com/"),
+  url-prefix("https://spot.ecloud.global/"),
+  url-prefix("https://srx.cosmohub.io/"),
+  url-prefix("https://searx.oakleycord.dev/"),
+  url-prefix("https://suche.dasnetzundich.de/"),
+  url-prefix("https://suche.tromdienste.de/"),
+  url-prefix("https://suche.uferwerk.org/"),
+  url-prefix("https://swag.pw/"),
+  url-prefix("https://sx.catgirl.cloud/"),
+  url-prefix("https://timdor.noip.me/searx/"),
+  url-prefix("https://trydex.tk/searxng/"),
+  url-prefix("https://www.gruble.de/"),
+  url-prefix("https://www.webrats.xyz/"),
+  url-prefix("https://xcxc.ml/"),
+  url-prefix("https://xo.wtf/")
+{
+  :root.theme-auto {
+    @media (prefers-color-scheme: light) {
+      #everforest(@lightTheme);
+    }
+    @media (prefers-color-scheme: dark) {
+      #everforest(@darkTheme);
+    }
+  }
+
+  :root.theme-light {
+    #everforest(@lightTheme);
+  }
+  :root.theme-dark,
+  :root.theme-black {
+    #everforest(@darkTheme);
+  }
+
+  #everforest(@theme) {
+    #lib.palette();
+
+    --color-base-font: @fg;
+    --color-base-background: @bg0;
+    --color-base-background-mobile: @bg0;
+    --color-url-font: @green;
+    --color-url-visited-font: @green;
+    --color-header-background: @bg_dim;
+    --color-header-border: @bg_dim;
+    --color-footer-background: @bg_dim;
+    --color-footer-border: @bg_dim;
+    --color-sidebar-border: @bg0;
+    --color-sidebar-font: @fg;
+    --color-sidebar-background: @bg0;
+    --color-sidebar-border: @grey0;
+    --color-backtotop-font: @grey0;
+    --color-backtotop-border: @bg1;
+    --color-backtotop-background: @bg1;
+    --color-btn-background: @green;
+    --color-btn-font: @bg0;
+    --color-show-btn-background: @green;
+    --color-show-btn-font: @bg0;
+    --color-search-border: @bg1;
+    --color-search-shadow: 0 2px 8px @bg_dim;
+    --color-search-background: @bg1;
+    --color-search-font: @fg;
+    --color-search-background-hover: @green;
+    --color-error: @red;
+    --color-error-background: @bg1;
+    --color-warning: @orange;
+    --color-warning-background: @bg1;
+    --color-success: @green;
+    --color-success-background: @bg1;
+    --color-categories-item-selected-font: @fg;
+    --color-categories-item-border-selected: @green;
+    --color-autocomplete-font: @grey0;
+    --color-autocomplete-border: @bg1;
+    --color-autocomplete-shadow: 0 2px 8px @bg_dim;
+    --color-autocomplete-background: @bg1;
+    --color-autocomplete-background-hover: @bg2;
+    --color-answer-font: @fg;
+    --color-answer-background: @bg_dim;
+    --color-result-background: @bg_dim;
+    --color-result-border: @bg2;
+    --color-result-url-font: @grey2;
+    --color-result-vim-selected: @bg1;
+    --color-result-vim-arrow: @green;
+    --color-result-description-highlight-font: @fg;
+    --color-result-link-font: @green;
+    --color-result-link-font-highlight: @green;
+    --color-result-link-visited-font: @green;
+    --color-result-publishdate-font: @grey0;
+    --color-result-engines-font: @grey1;
+    --color-result-search-url-border: @grey0;
+    --color-result-search-url-font: @fg;
+    --color-result-detail-font: @fg;
+    --color-result-detail-label-font: @grey1;
+    --color-result-detail-background: @bg0;
+    --color-result-detail-hr: @grey0;
+    --color-result-detail-link: @green;
+    --color-result-detail-loader-border: rgba(255, 255, 255, 0.2);
+    --color-result-detail-loader-borderleft: @bg_dim;
+    --color-result-image-span-font: @fg;
+    --color-result-image-span-font-selected: @bg0;
+    --color-result-image-background: @bg_dim;
+    --color-settings-tr-hover: @bg1;
+    --color-settings-engine-description-font: @fg;
+    --color-settings-engine-group-background: @bg1;
+    --color-toolkit-badge-font: @fg;
+    --color-toolkit-badge-background: @bg1;
+    --color-toolkit-kbd-font: @fg;
+    --color-toolkit-kbd-background: @bg_dim;
+    --color-toolkit-dialog-border: @bg_dim;
+    --color-toolkit-dialog-background: @bg_dim;
+    --color-toolkit-tabs-label-border: @bg0;
+    --color-toolkit-tabs-section-border: @bg0;
+    --color-toolkit-select-background: @bg1;
+    --color-toolkit-select-border: @bg1;
+    --color-toolkit-select-background-hover: @bg2;
+    --color-toolkit-input-text-font: @fg;
+    --color-toolkit-checkbox-onoff-off-background: @bg1;
+    --color-toolkit-checkbox-onoff-on-background: @bg1;
+    --color-toolkit-checkbox-onoff-on-mark-background: @green;
+    --color-toolkit-checkbox-onoff-on-mark-color: @bg_dim;
+    --color-toolkit-checkbox-onoff-off-mark-background: @red;
+    --color-toolkit-checkbox-onoff-off-mark-color: @bg_dim;
+    --color-toolkit-checkbox-label-background: @bg0;
+    --color-toolkit-checkbox-label-border: @grey0;
+    --color-toolkit-checkbox-input-border: @green;
+    --color-toolkit-engine-tooltip-border: @grey0;
+    --color-toolkit-engine-tooltip-background: @bg1;
+    --color-toolkit-loader-border: rgba(255, 255, 255, 0.2);
+    --color-toolkit-loader-borderleft: @bg_dim;
+    --color-doc-code: @purple;
+    --color-doc-code-background: @bg_dim;
+
+    #search_logo svg :not([fill="none"]) {
+      fill: @green;
+    }
+    #search_logo svg :not([stroke="none"]) {
+      stroke: @green;
+    }
+  }
+}

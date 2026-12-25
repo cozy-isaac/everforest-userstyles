@@ -1,0 +1,17 @@
+{
+  "name": "everforest-userstyles",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "check:upstream": "node scripts/check-upstream.mjs"
+  },
+  "devDependencies": {
+    "less": "^4.9.1",
+    "postcss": "^8.5.0",
+    "prettier": "^3.10.3",
+    "usercss-meta": "^0.12.0"
+  }
+}
