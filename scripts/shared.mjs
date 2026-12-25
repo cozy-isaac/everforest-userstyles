@@ -31,7 +31,9 @@ const title = (theme) => theme.replace(/(^|_)(\w)/g, (_, gap, c) => (gap && " ")
 
 export async function compileVimium(theme) {
   const filename = `${root}styles/vimium/everforest.less`;
-  const css = await compile(readFileSync(filename, "utf8"), { theme }, { filename });
+  // Vimium has no settings, but the library expects the ones userstyles have.
+  const vars = { theme, appearance: "auto", lightTheme: theme, darkTheme: theme };
+  const css = await compile(readFileSync(filename, "utf8"), vars, { filename });
   const rules = css.slice(css.indexOf(":root"));
   return `/* Everforest ${title(theme)} for Vimium. Generated file: edit ../everforest.less instead. */\n\n${rules}`;
 }
