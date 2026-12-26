@@ -23,6 +23,8 @@ The cozy green [Everforest](https://github.com/sainnhe/everforest) color scheme,
 
 More sites are on the way. Each one is added once it's been updated and tested.
 
+**Using Kagi?** [Kagi Themes](https://github.com/cozy-isaac/kagi-themes) has Everforest and other color schemes for Kagi Search and Assistant.
+
 **Proton is one style for many apps:** Mail, Calendar, Drive, Docs, Sheets, Translate, Pass, Wallet, Lumo and your account pages. That's a lot of screens and not all of them have been checked, so please [open an issue](https://github.com/cozy-isaac/everforest-userstyles/issues) if you find one that looks off. A few things to know:
 
 - Formatted emails and the email editor stay white, as Proton designed them.
